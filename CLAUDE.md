@@ -10,13 +10,19 @@ There are no tests, linter, or package manager. Validation is done by playing th
 
 ## Git workflow
 
-Every meaningful change must be committed with a conventional prefix (`feat:`, `fix:`, `refactor:`, `style:`) and pushed to `origin/main`:
+**Commit and push after every meaningful change.** Never leave a working session with uncommitted code. The goal is that GitHub always reflects the current state of the project so work is never lost and any change can be reverted.
+
+Use conventional prefixes and push immediately after committing:
 
 ```bash
 git add <files>
 git commit -m "feat: description of change"
 git push
 ```
+
+Prefix guide: `feat:` new feature, `fix:` bug fix, `refactor:` restructure without behavior change, `style:` visual/UI tweak, `docs:` documentation only.
+
+Commit granularity: one logical change per commit (e.g. adding a new enemy type is one commit, fixing a collision bug is a separate commit). Do not batch unrelated changes. Do not wait until the end of a session to commit everything at once.
 
 Remote: https://github.com/Govand2323/cosmic-canyon
 
