@@ -50,6 +50,9 @@ let screenFlash = 0;      // frames of red damage overlay
 let frameCount = 0;
 let separationTick = 0;   // throttle enemy separation to every 3 frames
 
+const STEP = 1000 / 60;   // fixed physics step — frame-rate independent
+let lastTime = 0, accumulator = 0;
+
 // ─── Input ────────────────────────────────────────────────────────────────────
 
 const keys = {};
@@ -312,10 +315,16 @@ function updatePlaying() {
   if (screenFlash > 0) screenFlash--;
 }
 
-// ─── Main Loop ────────────────────────────────────────────────────────────────
+// ─── Main Loop (fixed-step — frame-rate independent) ─────────────────────────
 
-function gameLoop() {
-  update();
+function gameLoop(now) {
+  const dt = lastTime === 0 ? 0 : Math.min(now - lastTime, 100);
+  lastTime = now;
+  accumulator += dt;
+  while (accumulator >= STEP) {
+    update();
+    accumulator -= STEP;
+  }
   render();
   requestAnimationFrame(gameLoop);
 }
